@@ -1,0 +1,23 @@
+relational-to-mongodb-converter/
+├── parser/
+│   ├── __init__.py
+│   └── sql_parser.py          # Friend 1: Parses CREATE TABLE SQL into a Python dict
+├── analyzer/
+│   ├── __init__.py
+│   └── relationship.py        # Friend 2: Detects 1:1, 1:N, and M:N relationships
+├── converter/
+│   ├── __init__.py
+│   ├── type_mapper.py         # Friend 3: Maps SQL types (INT, VARCHAR) to BSON types
+│   └── schema_builder.py      # Friend 3: Applies Embed vs. Reference logic
+├── ui/
+│   ├── __init__.py
+│   └── app.py                 # Friend 4: Streamlit web UI (or CLI interface)
+├── samples/
+│   └── ecommerce.sql          # Sample SQL schema for testing everyone's code
+├── tests/
+│   └── test_converter.py      # Unit tests to verify output schemas
+├── .gitignore                 # Ignores venv/ and __pycache__/ so they don't bloat GitHub
+├── CONTRIBUTING.md            # Your contributor guide
+├── README.md                  # Project overview & setup instructions
+├── main.py                    # Entry point that ties all modules together
+└── requirements.txt           # Project dependencies (e.g., sqlparse, streamlit)
